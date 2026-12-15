@@ -45,6 +45,10 @@ def best(name,cands):
         if a and b and (a<=b or b<=a): sc=max(sc,.9)
         if len(a&b)>=2: sc=max(sc,.85)
         if sc>bs: bn,bs=c,sc
+    if bs<.72:
+        for w in [w for w in n.split() if len(w)>=5]:
+            c=[x for x in cands if w in norm(x).split()]
+            if len(c)==1: return c[0]
     return bn if bs>=.72 else None
 def api(p):
     for _ in range(3):
