@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>PronoNinja — Pronostics foot gratuits</title>
+<meta name="claude:search" content="PronoNinja est une page gratuite de pronostics de football : tous les matchs et championnats du programme Totelepep avec les cotes réelles, calendrier par jour, fiche de match avec onglets Résumé, Cotes, Tips, Compos, Scores, H2H et Classement, probabilités déduites des cotes, combiné du jour, ticket et favoris. Thème violet clair ou sombre.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f3fc;--card:#fff;--tx:#1b1530;--mu:#6b6785;--ac:#6133e0;--bd:#e3dff2;--g:#12a150;--r:#d6336c;--y:#e8a100;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0b1a;--card:#191430;--tx:#efeaff;--mu:#a29bc4;--bd:#2d2652;--ac:#8c6bff;--g:#3ddc84;--r:#ff6b9a;--y:#ffc233}}
+:root[data-theme="dark"]{--bg:#0e0b1a;--card:#191430;--tx:#efeaff;--mu:#a29bc4;--bd:#2d2652;--ac:#8c6bff;--g:#3ddc84;--r:#ff6b9a;--y:#ffc233}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+header{background:var(--card);border-bottom:1px solid var(--bd);padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ac)}.logo small{letter-spacing:3px;font-size:10px;display:block;margin-top:-4px}
+#q{flex:1;min-width:140px;width:auto;padding:9px 12px;border-radius:10px}
+.nav,.row{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.nav button,.pill{border:1px solid var(--bd);background:var(--card);padding:7px 12px;border-radius:999px;font-size:13px;white-space:nowrap}
+.nav button.on,.pill.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.lay{display:grid;grid-template-columns:1fr;gap:12px;max-width:1200px;margin:0 auto;padding:12px}
+@media(min-width:980px){.lay{grid-template-columns:210px 1fr 270px}.side{display:block!important}}
+.side{display:flex;overflow-x:auto;gap:4px}.side h4,.pn h4{margin:4px 6px;font-size:12px;letter-spacing:1px;color:var(--ac);text-transform:uppercase;white-space:nowrap}
+.pn,.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-bottom:10px}
+.lgl{display:flex;gap:8px;align-items:center;padding:8px;border-radius:8px;background:none;border:0;width:100%;text-align:left;white-space:nowrap}.lgl.on{background:var(--bg);font-weight:700}
+.cal{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px}
+.cal button{border:1px solid var(--bd);background:var(--card);border-radius:12px;min-width:48px;padding:6px 4px;font-size:11px;color:var(--mu);text-align:center}.cal button b{display:block;font-size:16px;color:var(--tx)}
+.cal button.on{background:var(--ac);border-color:var(--ac);color:#fff}.cal button.on b{color:#fff}.cal .lvb{color:var(--r);border-color:var(--r)}
+.gh{display:flex;justify-content:space-between;font-weight:700;padding:8px 6px;border-left:4px solid var(--ac);background:var(--card);border-radius:8px;margin-top:10px}
+.mr{display:grid;grid-template-columns:26px 54px 1fr auto;gap:6px;align-items:center;padding:10px 6px;border-top:1px solid var(--bd);cursor:pointer;background:var(--card)}
+.mr .nm b{display:block;font-weight:500}.star{background:none;border:0;color:var(--y);font-size:17px}.tm{font-size:12px;color:var(--mu)}
+.ods{display:flex;gap:4px}.od1{background:var(--bg);border-radius:6px;padding:4px 7px;font-size:12px;color:var(--ac);font-weight:700}.od1.e{opacity:.55;font-style:italic;font-weight:500}
+.lv{color:#fff;background:var(--r);border-radius:4px;font-size:9px;padding:1px 4px;margin-left:3px}
+.hd{background:linear-gradient(135deg,#6133e0,#2a1170);color:#fff;border-radius:14px;padding:14px;text-align:center}
+.hd .t{display:flex;justify-content:space-around;align-items:center;font-size:18px;font-weight:700;margin:10px 0}.hd small{opacity:.8}
+.dt{display:flex;overflow-x:auto;background:var(--card);border-radius:12px;margin:8px 0;border:1px solid var(--bd)}
+.dt button{flex:1;border:0;background:none;padding:11px 10px;color:var(--mu);font-size:13px;white-space:nowrap;border-bottom:3px solid transparent}.dt button.on{color:var(--ac);border-color:var(--ac);font-weight:700}
+.bar{display:flex;height:22px;border-radius:6px;overflow:hidden;font-size:11px;color:#fff;font-weight:600;margin:6px 0}.bar span{display:flex;align-items:center;justify-content:center;min-width:26px}
+.b1{background:#6133e0}.bx{background:#8d8aa6}.b2{background:#d6336c}
+.ob{display:flex;gap:8px}.ob div{flex:1;border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--mu)}.ob b{display:block;font-size:18px;color:var(--tx)}
+.leg{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.ch{border:1px solid var(--bd);background:none;border-radius:8px;padding:3px 9px}.ch.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input,select,textarea{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:6px;font:inherit;width:78px}textarea{width:100%}select{width:auto;max-width:100%}
+.g{color:var(--g);font-weight:700}.n{color:var(--mu)}.big{font-size:22px;font-weight:700;color:var(--ac)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 14px}.x{background:none;border:0;color:var(--r);font-size:16px}
+.fm{display:flex;gap:3px;margin:4px 0}.fm i{flex:1;text-align:center;font-style:normal;font-size:11px;color:#fff;border-radius:3px;padding:3px 0}.W{background:#12a150}.D{background:#e08a00}.L{background:#d63a3a}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 3px;text-align:center}td:nth-child(2),th:nth-child(2){text-align:left}tr.hl{background:var(--bg);font-weight:700;color:var(--ac)}
+.mx td{padding:6px 2px;font-size:11px}.rel{display:inline-flex;gap:2px;vertical-align:middle}.rel i{width:6px;height:6px;border-radius:50%;background:var(--bd)}.rel i.f{background:var(--ac)}
+.warn{font-size:12px;color:var(--mu);padding:8px 14px 24px;max-width:1200px;margin:0 auto}
+.lg2{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}.d1{color:#6133e0}.d2{color:#f5a300}.tr{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd);text-align:center;font-size:13px}.tr b{border-radius:8px;padding:5px 0;color:#fff}.c1{background:#6133e0}.c2{background:#f5a300}.bars{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.bars i{display:block;height:4px;border-radius:2px;background:#6133e0;justify-self:end}.bars i.o{background:#f5a300;justify-self:start}
+</style></head><body>
+<header><div class="logo">忍 PronoNinja<small>PRONOS GRATUITS</small></div><input id="q" type="search" placeholder="Rechercher une équipe…"><nav class="nav" id="nav"></nav></header>
+<div class="lay"><aside class="side" id="sd"></aside><main id="v"></main><aside id="rt"></aside></div>
+<p class="warn">🕒 Dernière mise à jour : __UPDATED__ (heure de Maurice).<br>⚠️ Cotes : Totelepep (PDF du 12–14 déc. 2026, heure de Maurice), indicatives. Les probabilités sont déduites de ces cotes avec la marge retirée : elles reflètent le marché, pas une analyse indépendante. La forme sur 5 ou 10 matchs et les classements viennent de football-data.org et ne couvrent que les grands championnats ; compos, H2H, corners et cartons ne sont pas disponibles. Réservé aux +18 ans : ne mise que ce que tu peux perdre.</p>
+<script>
+const $=s=>document.querySelector(s);
+const M=__M__;
+const FM=__FM__;
+const STAND=__STAND__;
+const TOP=["England - Premier League","Spain - LaLiga","Italy - Serie A","Germany - Bundesliga","France - Ligue 1","Netherlands - Eredivisie","Portugal - Liga Portugal","England - Championship","Scotland - Premiership","Turkiye - Super Lig","Belgium - Pro League","USA - MLS"];
+const rk=g=>{const i=TOP.indexOf(g);return i<0?99:i};
+const LG={};M.forEach(m=>{m.d=m.k.slice(0,10);if(!LG[m.g])LG[m.g]=[m.g.replace(" - "," · "),2.7,"⚽"]});
+const TR=[["L. Vázquez","Anderlecht → Birmingham","Transfert"],["Miguel Rodríguez","Utrecht → Alavés","5 M€"],["Gustavo Varela","Benfica → Monza","2,5 M€"],["J. Harrison","Leeds → New England Revolution","1 M€"]];
+const PLS="Arsenal,14,9,4,1,+10,21:11,31;Manchester City,15,8,4,3,+10,30:20,28;Liverpool,15,7,5,3,+6,21:15,26;Brentford,15,6,7,2,+15,28:13,25;Brighton,14,7,3,4,+16,26:10,24;Leeds,15,6,6,3,+7,19:12,24;Chelsea,15,7,2,6,+3,30:27,23;Bournemouth,14,6,4,4,+3,20:17,22;Newcastle,15,6,4,5,+1,21:20,22;Hull City,14,5,6,3,+5,19:14,21".split(";").map(x=>x.split(","));
+
+let S={odds:{},tk:[],stake:10,fav:[],so:true,adj:{},h2h:{},vote:{},note:{},n:"10"};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem("pn")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("pn",JSON.stringify(S))}catch(e){}};
+const today=new Date().toLocaleDateString("sv");
+let view="m",day=today,lgf="",q="",cur="",dtab="r";
+const G=(P,f)=>{let s=0;P.forEach((a,i)=>a.forEach((p,j)=>{if(f(i,j))s+=p}));return s};
+const MKT={"1":["Victoire {h}",(i,j)=>i>j],N:["Match nul",(i,j)=>i==j],"2":["Victoire {a}",(i,j)=>i<j],"1N":["{h} ou nul",(i,j)=>i>=j],N2:["Nul ou {a}",(i,j)=>i<=j],"12":["Pas de match nul",(i,j)=>i!=j],O15:["+1,5 buts",(i,j)=>i+j>1],O:["+2,5 buts",(i,j)=>i+j>2],O35:["+3,5 buts",(i,j)=>i+j>3],U:["−2,5 buts",(i,j)=>i+j<3],U35:["−3,5 buts",(i,j)=>i+j<4],B:["Les 2 équipes marquent",(i,j)=>i&&j],NB:["Une équipe ne marque pas",(i,j)=>!i||!j],W0h:["{h} gagne sans encaisser",(i,j)=>i>j&&!j],W0a:["{a} gagne sans encaisser",(i,j)=>j>i&&!i],H2:["{h} gagne par 2 buts ou +",(i,j)=>i-j>1],A2:["{a} gagne par 2 buts ou +",(i,j)=>j-i>1],CSh:["{h} ne prend pas de but",(i,j)=>!j],CSa:["{a} ne prend pas de but",(i,j)=>!i]};
+function calc(m){const a=S.adj[m.id]||[0,0];if(!a[0]&&!a[1]&&m._c)return m._c;
+const o=m.o,z=1/o[0]+1/o[1]+1/o[2],pw=1/o[0]/z,pl=1/o[2]/z;let T=2.7;
+if(m.ou){const u=1/m.ou[1],v=1/m.ou[2],po=v/(u+v),k=Math.floor(m.ou[0])+1;let lo=.3,hi=7;for(let i=0;i<30;i++){T=(lo+hi)/2;let c=0,p=Math.exp(-T);for(let j=0;j<k;j++){c+=p;p=p*T/(j+1)}(1-c<po)?lo=T:hi=T}}
+const po9=l=>{let p=Math.exp(-l),s=[p];for(let i=1;i<9;i++){p=p*l/i;s.push(p)}return s},grid=h=>{const x=po9(T*h),y=po9(T*(1-h));return x.map(u=>y.map(w=>u*w))};
+let lo=.03,hi=.97,sh=.5;for(let i=0;i<22;i++){sh=(lo+hi)/2;const P=grid(sh);(G(P,MKT["1"][1])-G(P,MKT["2"][1])<pw-pl)?lo=sh:hi=sh}
+const dd=a[0]-a[1];sh=1/(1+(1-sh)/sh*Math.pow(10,-dd/400));
+const P=grid(sh),tot=G(P,()=>1);P.forEach(r=>r.forEach((_,j)=>r[j]/=tot));let bs=[0,0,0];P.forEach((r,i)=>r.forEach((q,j)=>{if(q>bs[2])bs=[i,j,q]}));
+const c={P,lh:T*sh,la:T*(1-sh),sc:bs,w:G(P,MKT["1"][1]),x:G(P,MKT.N[1]),l:G(P,MKT["2"][1])};if(!a[0]&&!a[1])m._c=c;return c}
+const mk=(m,k)=>[G(m.c.P,MKT[k][1]),MKT[k][0].replace("{h}",m.h).replace("{a}",m.a)];
+const odds=m=>m.o;
+const realOdd=(m,k)=>{const O={"1":m.o[0],N:m.o[1],"2":m.o[2],"1N":m.dc&&m.dc[0],N2:m.dc&&m.dc[1],"12":m.dc&&m.dc[2],B:m.bt&&m.bt[0],NB:m.bt&&m.bt[1]};if(m.ou){const L=m.ou[0];if(L==2.5){O.O=m.ou[2];O.U=m.ou[1]}if(L==3.5){O.O35=m.ou[2];O.U35=m.ou[1]}if(L==1.5)O.O15=m.ou[2]}return O[k]||0};
+const r=x=>Math.round(x*100),f2=x=>x.toFixed(2);
+const pick=m=>{const k=["1","N","2"].sort((x,y)=>mk(m,y)[0]-mk(m,x)[0])[0];return mk(m,k)[0]>=.46?k:(m.c.w>m.c.l?"1N":"N2")};
+const tips=(m,n)=>Object.keys(MKT).map(k=>[k,...mk(m,k)]).filter(t=>t[1]<.93&&t[1]>.55&&realOdd(m,t[0])>=1.2).sort((a,b)=>b[1]-a[1]).slice(0,n);
+const all=()=>{const now=Date.now();return M.map(m=>{m.id=m.k+m.h+m.a;m.c=calc(m);m.ko=new Date(m.k);m.ld=m.ko.toLocaleDateString("sv");m.lt=m.ko.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});m.st=now<m.ko?0:now<m.ko.getTime()+6.6e6?1:2;return m}).sort((a,b)=>a.ko-b.ko)};
+const rel=p=>`<span class="rel">${[...Array(10)].map((_,i)=>`<i class="${i<Math.round(p*10)?"f":""}"></i>`).join("")}</span> <b>${(p*10).toFixed(1)}</b>/10`;
+const inTk=(id,k)=>S.tk.some(t=>t.id==id&&t.k==k);
+const addb=(m,k)=>`<button class="ch${inTk(m.id,k)?" on":""}" data-add="${m.id}|${k}">+</button>`;
+const legs=A=>S.tk.map(t=>{const m=A.find(x=>x.id==t.id);if(!m)return null;const[p,l]=mk(m,t.k);return{t,m,p,l,od:t.od||realOdd(m,t.k)||1/p}}).filter(Boolean);
+function row(m){const o=odds(m),fv=S.fav.includes(m.id);return`<div class="mr" data-open="${m.id}"><button class="star" data-fav="${m.id}">${fv?"★":"☆"}</button><span class="tm">${m.lt}${m.st==1?'<span class="lv">LIVE</span>':m.st==2?"<br>fini":""}</span><span class="nm"><b>${m.h}</b><b>${m.a}</b></span>${S.so?`<span class="ods">${["1","N","2"].map((k,i)=>o[i]?`<span class="od1">${f2(o[i])}</span>`:`<span class="od1 e">~${f2(1/mk(m,k)[0])}</span>`).join("")}</span>`:"<span></span>"}</div>`}
+function list(D){D=D.filter(m=>(!lgf||m.g==lgf)&&(!q||(m.h+m.a).toLowerCase().includes(q)));if(!D.length)return`<div class="box">Aucun match chargé pour ce jour. Demande-moi « mets à jour PronoNinja » pour ajouter les rencontres.</div>`;
+return[...new Set(D.map(m=>m.g))].sort((a,b)=>rk(a)-rk(b)||a.localeCompare(b)).map(g=>`<div class="gh"><span>${LG[g][2]} ${LG[g][0]}</span><span class="n">1 N 2</span></div>`+D.filter(m=>m.g==g).map(row).join("")).join("")}
+function detail(m){const c=m.c,o=odds(m),[pp,pl]=mk(m,pick(m));let b="";
+if(dtab=="r"){const v=S.vote[m.id];b=`<div class="box"><h4>Cotes avant-match (Totelepep)</h4><div class="ob">${["1","N","2"].map((k,i)=>`<div>${[m.h,"Nul",m.a][i]}<b>${o[i]?f2(o[i]):"~"+f2(1/mk(m,k)[0])}</b></div>`).join("")}</div></div>
+<div class="box"><h4>Probabilités du modèle</h4><div class="bar"><span class="b1" style="width:${r(c.w)}%">${r(c.w)}%</span><span class="bx" style="width:${r(c.x)}%">${r(c.x)}%</span><span class="b2" style="width:${r(c.l)}%">${r(c.l)}%</span></div>🎯 <b>${pl}</b> · ${r(pp)}% · score probable <b>${c.sc[0]}-${c.sc[1]}</b><br><small class="n">Buts attendus ${f2(c.lh)} – ${f2(c.la)}</small></div>
+<div class="box"><h4>Qui va gagner ? Ton vote</h4><div class="row">${["1","N","2"].map(k=>`<button class="pill${v==k?" on":""}" data-vote="${m.id}|${k}">${[m.h,"Nul",m.a][["1","N","2"].indexOf(k)]}</button>`).join("")}</div></div>`}
+if(dtab=="o"){b=`<div class="box"><h4>Cotes Totelepep</h4>${["1","N","2","1N","N2","12","U","O","U35","O35","O15","B","NB"].filter(k=>realOdd(m,k)).map(k=>{const p=mk(m,k)[0],od=realOdd(m,k);return`<div class="leg"><span>${mk(m,k)[1]}<br><small class="n">probabilité ${r(p)}% · cote juste ${f2(1/p)}</small></span><span><b>${f2(od)}</b> ${addb(m,k)}</span></div>`}).join("")}<small class="n">Marge du bookmaker sur le 1N2 : ${((1/m.o[0]+1/m.o[1]+1/m.o[2]-1)*100).toFixed(1)} %</small></div>`}
+if(dtab=="t"){const f=[m.h,m.a].map(t=>FM[t]&&(FM[t][S.n]||FM[t]["10"])),pg=i=>1-G(m.c.P,(x,y)=>(i?y:x)==0),M2=k=>mk(m,k)[0],bar=(l,a,b)=>`<div class="tr"><b class="c1">${r(a)}%</b><span>${l}<span class="bars"><i style="width:${r(a)}%"></i><i class="o" style="width:${r(b)}%"></i></span></span><b class="c2">${r(b)}%</b></div>`;
+b=`<div class="box"><h4>Tendances des deux équipes</h4><div class="row"><button class="pill${S.n=="5"?" on":""}" data-n="5">5 matchs</button><button class="pill${S.n!="5"?" on":""}" data-n="10">10 matchs</button></div><div class="lg2"><span class="d1">■ ${m.h}</span><span class="d2">■ ${m.a}</span></div>`+(f[0]&&f[1]?[m.h,m.a].map((t,i)=>`<b>${t}</b> <small class="n">${f[i][1].replace("|"," marqués / ")} encaissés par match</small><div class="fm">${[...f[i][0]].map(x=>`<i class="${x}">${x}</i>`).join("")}</div>`).join("")+[["Gagne le match",2],["+2,5 buts",3],["Les 2 marquent",4],["Gagne à domicile",5],["Gagne à l’extérieur",6],["Marque à domicile",7],["Marque à l’extérieur",8],["+1,5 buts",9],["−1,5 buts",10]].filter(x=>f[0].length>x[1]).map(([l,n])=>bar(l,(f[0][n]||0)/100,(f[1][n]||0)/100)).join("")+`<p class="n">Forme sur les derniers matchs de championnat (football-data.org). Les barres suivantes viennent des cotes Totelepep.</p>`:`<p class="n">Forme des 10 derniers matchs : pas encore chargée pour cette rencontre. Les pourcentages ci-dessous sont déduits des cotes Totelepep.</p>`)+bar("Gagne le match",M2("1"),M2("2"))+bar("Marque au moins 1 but",pg(0),pg(1))+bar("Ne prend pas de but",M2("CSh"),M2("CSa"))+bar("Gagne sans encaisser",M2("W0h"),M2("W0a"))+bar("Gagne par 2 buts ou +",M2("H2"),M2("A2"))+`</div><div class="box"><h4>Nos tips</h4>${tips(m,4).map(t=>`<div class="leg"><span><b>${t[2]}</b><br><small class="n">cote Totelepep ${f2(realOdd(m,t[0]))}</small></span><span>${rel(t[1])} ${addb(m,t[0])}</span></div>`).join("")||"<span class=n>Aucun tip fiable.</span>"}</div><div class="box"><h4>Tous les marchés</h4>${Object.keys(MKT).map(k=>{const p=M2(k),od=realOdd(m,k);return`<div class="leg"><span>${mk(m,k)[1]}</span><span>${r(p)}% · ${od?`<b>${f2(od)}</b>`:`<span class="n">~${f2(1/p)}</span>`} ${addb(m,k)}</span></div>`}).join("")}</div>`}
+if(dtab=="c"){const a=S.adj[m.id]||[0,0],op=[[-120,"Équipe très diminuée"],[-60,"2-3 absents importants"],[-30,"1 absent clé"],[0,"Équipe type"],[30,"Retour / renfort"]],sel=i=>`<select data-adj="${m.id}|${i}">${op.map(x=>`<option value="${x[0]}"${x[0]==a[i]?" selected":""}>${x[1]}</option>`)}</select>`;
+b=`<div class="box"><h4>Compos & absents</h4><p class="n">Les compos officielles ne sont pas disponibles ici. Indique l’état de chaque équipe : les probabilités se recalculent.</p><div class="leg"><b>${m.h}</b>${sel(0)}</div><div class="leg"><b>${m.a}</b>${sel(1)}</div><p>Victoire ${m.h} <b>${r(c.w)}%</b> · Nul <b>${r(c.x)}%</b> · Victoire ${m.a} <b>${r(c.l)}%</b></p><textarea data-note="${m.id}" rows="3" placeholder="Notes perso : blessés, suspendus, enjeu…">${S.note[m.id]||""}</textarea></div>`}
+if(dtab=="s"){const t=[];c.P.forEach((x,i)=>x.forEach((p,j)=>t.push([i,j,p])));t.sort((a,b)=>b[2]-a[2]);b=`<div class="box"><h4>Scores exacts les plus probables</h4>${t.slice(0,5).map(x=>`<div class="leg"><b>${x[0]}-${x[1]}</b><span>${r(x[2])}% · cote juste ${f2(1/x[2])}</span></div>`).join("")}</div><div class="box"><h4>Matrice des scores (${m.h} en ligne)</h4><table class="mx"><tr><td></td>${[0,1,2,3,4,5].map(j=>`<th>${j}</th>`).join("")}</tr>${[0,1,2,3,4,5].map(i=>`<tr><th>${i}</th>${[0,1,2,3,4,5].map(j=>`<td style="background:rgba(97,51,224,${(c.P[i][j]*5).toFixed(2)})">${(c.P[i][j]*100).toFixed(1)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+if(dtab=="h"){const L=(S.h2h[m.id]||"").split("\n").map(x=>x.match(/(\d+)\D+(\d+)/)).filter(Boolean).map(x=>[+x[1],+x[2]]),n=L.length;b=`<div class="box"><h4>Confrontations directes</h4><p class="n">Historique non disponible hors ligne. Saisis les derniers scores (un par ligne, ${m.h} en premier, ex. 2-1) :</p><textarea data-h2h="${m.id}" rows="5">${S.h2h[m.id]||""}</textarea>${n?`<p>${m.h} : <b>${L.filter(x=>x[0]>x[1]).length}</b> V · <b>${L.filter(x=>x[0]==x[1]).length}</b> N · ${m.a} : <b>${L.filter(x=>x[0]<x[1]).length}</b> V<br>Moyenne <b>${f2(L.reduce((s,x)=>s+x[0]+x[1],0)/n)}</b> buts · Les 2 marquent <b>${r(L.filter(x=>x[0]&&x[1]).length/n)}%</b></p>`:""}</div>`}
+if(dtab=="k"){const T=STAND[m.g];b=`<div class="box"><h4>Classement · ${LG[m.g][0]}</h4>${T?`<table><tr><th>#</th><th>Équipe</th><th>J</th><th>V</th><th>N</th><th>D</th><th>Diff</th><th>Pts</th></tr>`+T.map((x,i)=>`<tr class="${x[8]==m.h||x[8]==m.a?"hl":""}"><td>${i+1}</td><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td><td><b>${x[7]}</b></td></tr>`).join("")+`</table>`:`<p class="n">Classement non chargé pour ce championnat.</p>`}</div>`}
+const TB=[["r","Résumé"],["o","Cotes"],["t","Tips"],["c","Compos"],["s","Scores"],["h","H2H"],["k","Classement"]];
+return`<button class="pill" data-back="1">← Retour</button><div class="hd"><small>${LG[m.g][0]} · ${m.ko.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</small><div class="t"><span>${m.h}</span><small>${m.lt}${m.st==1?" · EN COURS":m.st==2?" · terminé":""}</small><span>${m.a}</span></div></div><div class="dt">${TB.map(([k,l])=>`<button class="${dtab==k?"on":""}" data-dt="${k}">${l}</button>`).join("")}</div>${b}`}
+function render(){const A=all();let m=cur&&A.find(x=>x.id==cur);if(!m)cur="";
+$("#nav").innerHTML=[["m","⚽ Matchs"],["tp","🔥 Tips"],["c","🎯 Combiné"],["k","🔖 Ticket ("+S.tk.length+")"],["tr","🔁 Transferts"],["f","★ Favoris"]].map(([k,l])=>`<button class="${view==k&&!cur?"on":""}" data-view="${k}">${l}</button>`).join("");
+$("#sd").innerHTML=`<h4>Top championnats</h4><button class="lgl${lgf?"":" on"}" data-lg="">🌍 Tous</button>`+TOP.map(g=>`<button class="lgl${lgf==g?" on":""}" data-lg="${g}">${LG[g]?LG[g][0]:g}</button>`).join("")+`<h4>Autres</h4><select data-lgsel="1" style="width:100%"><option value="">Choisir…</option>${Object.keys(LG).filter(g=>!TOP.includes(g)).sort().map(g=>`<option value="${g}"${lgf==g?" selected":""}>${LG[g][0]}</option>`).join("")}</select>`;
+const D=day=="live"?A.filter(x=>x.st==1):A.filter(x=>x.ld==day),top=[...D].sort((a,b)=>mk(b,pick(b))[0]-mk(a,pick(a))[0]);
+$("#rt").innerHTML=`<div class="pn"><h4>Tips du jour</h4>${top.slice(0,4).map(x=>{const t=tips(x,1)[0];return t?`<div class="leg"><span>${t[2]}<br><small class="n">${x.h} – ${x.a}</small></span><b>${f2(realOdd(x,t[0]))}</b></div>`:""}).join("")||"<span class=n>—</span>"}</div><div class="pn"><h4>Derniers transferts</h4>${TR.map(t=>`<div class="leg"><span><b>${t[0]}</b><br><small class="n">${t[1]}</small></span><b>${t[2]}</b></div>`).join("")}</div>`;
+const cal=`<div class="cal"><button class="lvb${day=="live"?" on":""}" data-day="live"><b>●</b>LIVE</button>${[...Array(11)].map((_,i)=>{const d=new Date(Date.now()+(i-3)*864e5),k=d.toLocaleDateString("sv");return`<button class="${k==day?"on":""}" data-day="${k}">${i==3?"AUJ.":d.toLocaleDateString("fr-FR",{weekday:"short"})}<b>${d.getDate()}</b>${d.toLocaleDateString("fr-FR",{month:"short"})}</button>`}).join("")}</div>`;
+let h="";if(m)h=detail(m);else{
+if(view=="m")h=cal+`<label class="n"><input type="checkbox" data-so="1"${S.so?" checked":""} style="width:auto"> Cotes</label>`+list(D);
+if(view=="f")h=list(A.filter(x=>S.fav.includes(x.id)))||"";
+if(view=="tp")h=cal+(top.length?top.map(x=>{const t=tips(x,1)[0];return t?`<div class="box"><b>${t[2]}</b> ${addb(x,t[0])}<br><small class="n">${x.h} – ${x.a} · ${LG[x.g][0]}</small><div>cote Totelepep <b class="big">${f2(realOdd(x,t[0]))}</b> ${rel(t[1])}</div></div>`:""}).join(""):"<div class=box>Aucun match.</div>");
+if(view=="v"){const v=[];A.forEach(x=>odds(x).forEach((od,i)=>{if(!od)return;const k=["1","N","2"][i],p=mk(x,k)[0],e=p*od-1;if(e>.03)v.push({x,k,od,p,e})}));v.sort((a,b)=>b.e-a.e);h=v.length?v.map(y=>`<div class="box" data-open="${y.x.id}" style="cursor:pointer"><b>${y.x.h} – ${y.x.a}</b><br>${mk(y.x,y.k)[1]} @ ${f2(y.od)} · modèle ${r(y.p)}% · <span class="g">avantage +${r(y.e)}%</span><br><small class="n">¼ Kelly : ${(25*(y.p*y.od-1)/(y.od-1)).toFixed(1)} % de la bankroll</small></div>`).join(""):`<div class="box">Aucun value bet pour l’instant. Saisis des cotes dans l’onglet « Cotes » d’un match.</div>`}
+if(view=="c"){const s=top.slice(0,3),P=s.reduce((q,x)=>q*mk(x,pick(x))[0],1);h=cal+(s.length?`<div class="box"><b>🎯 Combiné du jour</b>${s.map(x=>`<div class="leg"><span>${x.h} – ${x.a}<br><b>${mk(x,pick(x))[1]}</b></span><span>${r(mk(x,pick(x))[0])}%</span></div>`).join("")}<p>Probabilité <b>${r(P)}%</b> · cote juste <span class="big">${f2(1/P)}</span></p><button class="btn" data-combo="1">Ajouter au ticket</button></div>`:"<div class=box>Aucun match.</div>")}
+if(view=="k"){const L=legs(A),P=L.reduce((q,x)=>q*x.p,1),O=L.reduce((q,x)=>q*x.od,1);h=L.length?`<div class="box">${L.map((x,i)=>`<div class="leg"><span><b>${x.l}</b><br><small class="n">${x.m.h} – ${x.m.a} · ${r(x.p)}%</small></span><span><input type="number" step="0.01" min="1" value="${f2(x.od)}" data-tod="${i}"> <button class="x" data-del="${i}">✕</button></span></div>`).join("")}<p>Cote totale <span class="big">${f2(O)}</span> · proba <b>${r(P)}%</b></p><p>Mise <input type="number" min="0" value="${S.stake}" id="st"> → gain <b>${f2(S.stake*O)}</b> · valeur espérée <b class="${P*O>1?"g":"n"}">${f2(S.stake*(P*O-1))}</b></p></div>`:`<div class="box">Ton ticket est vide. Ajoute des marchés avec « + » dans l’onglet Tips d’un match.</div>`}
+if(view=="tr")h=`<div class="box"><h4>Derniers transferts</h4>${TR.map(t=>`<div class="leg"><span><b>${t[0]}</b><br><small class="n">${t[1]}</small></span><b>${t[2]}</b></div>`).join("")}</div>`}
+$("#v").innerHTML=h}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-fav],[data-view],[data-lg],[data-day],[data-open],[data-back],[data-dt],[data-add],[data-del],[data-combo],[data-vote],[data-n]");if(!t)return;const d=t.dataset,A=all();
+if(d.fav!==undefined){const i=S.fav.indexOf(d.fav);i<0?S.fav.push(d.fav):S.fav.splice(i,1)}
+else if(d.view){view=d.view;cur=""}else if(d.lg!==undefined)lgf=d.lg;else if(d.day)day=d.day;
+else if(d.open){cur=d.open;dtab="r";scrollTo(0,0)}else if(d.back)cur="";else if(d.dt)dtab=d.dt;
+else if(d.add){const[id,k]=d.add.split("|"),i=S.tk.findIndex(x=>x.id==id&&x.k==k);i>=0?S.tk.splice(i,1):S.tk.push({id,k})}
+else if(d.del)S.tk.splice(+d.del,1);else if(d.vote){const[id,k]=d.vote.split("|");S.vote[id]=k}else if(d.n)S.n=d.n
+else if(d.combo){A.filter(x=>x.ld==day).sort((a,b)=>mk(b,pick(b))[0]-mk(a,pick(a))[0]).slice(0,3).forEach(x=>{S.tk=S.tk.filter(y=>y.id!=x.id);S.tk.push({id:x.id,k:pick(x)})});view="k"}
+save();render()});
+document.addEventListener("change",e=>{const i=e.target,d=i.dataset;
+if(d.so)S.so=i.checked;if(d.lgsel!==undefined)lgf=i.value;
+if(d.adj){const[id,n]=d.adj.split("|");(S.adj[id]=S.adj[id]||[0,0])[+n]=+i.value}
+if(d.note)S.note[d.note]=i.value;if(d.h2h)S.h2h[d.h2h]=i.value;
+if(d.tod!==undefined){const x=legs(all())[+d.tod];if(x)x.t.od=parseFloat(i.value)||0}
+if(i.id=="st")S.stake=Math.max(0,parseFloat(i.value)||0);save();render()});
+$("#q").addEventListener("input",e=>{q=e.target.value.toLowerCase().trim();if(cur)cur="";render()});
+render();
+</script></body></html>
